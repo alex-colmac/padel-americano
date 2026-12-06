@@ -49,7 +49,7 @@ export default function EventPage() {
         back={readOnly ? '/history' : '/'}
       />
       <main className="page with-tabs">
-        {tab === 'round' && <RoundView data={data} readOnly={readOnly} roundParam={Number(params.get('r')) || undefined} go={go} />}
+        {tab === 'round' && <RoundView data={data} readOnly={readOnly} roundParam={Number(params.get('r')) || undefined} go={go} onLeave={(to) => nav(to, { replace: true })} />}
         {tab === 'rounds' && <RoundsList data={data} go={go} />}
         {tab === 'table' && <LeaderboardView data={data} readOnly={readOnly} onLeave={(to) => nav(to, { replace: true })} />}
       </main>
@@ -72,7 +72,7 @@ function currentRoundIndex(rounds: Round[], matches: Match[]): number {
 
 // ---------------- Current round ----------------
 
-function RoundView({ data, readOnly, roundParam, go }: { data: EventData; readOnly: boolean; roundParam?: number; go: (t: Tab, r?: number) => void }) {
+function RoundView({ data, readOnly, roundParam, go, onLeave }: { data: EventData; readOnly: boolean; roundParam?: number; go: (t: Tab, r?: number) => void; onLeave: (to: string) => void }) {
   const { event, rounds, matches, nameOf } = data;
   const act = useAction();
   const toast = useToast();
@@ -120,11 +120,20 @@ function RoundView({ data, readOnly, roundParam, go }: { data: EventData; readOn
       <span className="pname">{nameOf(pid)}</span>
     );
 
+  const nothingScored = !matches.some(isScored);
+  const cancelButton = !readOnly && nothingScored && (
+    <button className="btn sm danger block" onClick={async () => {
+      if (!confirm(`Cancel “${event.name}”? It will be deleted and won’t appear in past events.`)) return;
+      if (await act(() => repo.deleteEvent(event.id), 'Event cancelled')) onLeave('/');
+    }}>Cancel event</button>
+  );
+
   if (!round) {
     return (
       <div className="stack">
         <div className="empty">No rounds yet.</div>
         {!readOnly && <button className="btn primary block" disabled={busy} onClick={() => generate(1)}>Generate round 1</button>}
+        {cancelButton}
       </div>
     );
   }
@@ -191,6 +200,7 @@ function RoundView({ data, readOnly, roundParam, go }: { data: EventData; readOn
               }}>Delete round</button>
             )}
           </div>
+          {cancelButton}
         </>
       )}
       {showMany && <GenerateMany onClose={() => setShowMany(false)} onGenerate={(n) => { setShowMany(false); generate(n); }} />}
@@ -399,6 +409,11 @@ function LeaderboardView({ data, readOnly, onLeave }: { data: EventData; readOnl
       <div className="section-title">Event</div>
       {!readOnly ? (
         <button className="btn primary block" onClick={async () => {
+          if (!matches.some(isScored)) {
+            if (!confirm('No scores have been entered. Discard this event? It won’t be saved to past events.')) return;
+            if (await act(() => repo.deleteEvent(event.id), 'Event discarded')) onLeave('/');
+            return;
+          }
           const msg = unscored > 0
             ? `${unscored} match${unscored === 1 ? ' has' : 'es have'} no score. Finish the event anyway? Unscored matches won’t count.`
             : 'Finish this event? It will move to past events.';
