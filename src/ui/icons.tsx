@@ -1,0 +1,13 @@
+const s = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+export const IconBack = () => (<svg viewBox="0 0 24 24" {...s}><path d="M15 18l-6-6 6-6" /></svg>);
+export const IconChevron = () => (<svg viewBox="0 0 24 24" {...s} width="20" height="20"><path d="M9 18l6-6-6-6" /></svg>);
+export const IconLeft = () => (<svg viewBox="0 0 24 24" {...s}><path d="M15 18l-6-6 6-6" /></svg>);
+export const IconRight = () => (<svg viewBox="0 0 24 24" {...s}><path d="M9 18l6-6-6-6" /></svg>);
+export const IconCheck = () => (<svg viewBox="0 0 24 24" {...s} strokeWidth={3}><path d="M20 6L9 17l-5-5" /></svg>);
+export const IconCourt = () => (<svg viewBox="0 0 24 24" {...s}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 12h16M12 7v10" /></svg>);
+export const IconList = () => (<svg viewBox="0 0 24 24" {...s}><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>);
+export const IconTrophy = () => (<svg viewBox="0 0 24 24" {...s}><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3" /></svg>);
+export const IconShare = () => (<svg viewBox="0 0 24 24" {...s}><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13" /></svg>);
+export const IconSwap = () => (<svg viewBox="0 0 24 24" {...s}><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4" /></svg>);
+export const IconX = () => (<svg viewBox="0 0 24 24" {...s}><path d="M18 6L6 18M6 6l12 12" /></svg>);
+export const IconTrash = () => (<svg viewBox="0 0 24 24" {...s}><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>);
